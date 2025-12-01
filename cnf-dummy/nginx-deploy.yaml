@@ -19,7 +19,7 @@ spec:
         image: nginx:latest
         ports:
         - containerPort: 80
-        # --- PROBES TELCO-GRADE ---
+        # --- TELCO-GRADE HEALTH CHECKS ---
         livenessProbe:
           httpGet:
             path: /
@@ -36,3 +36,11 @@ spec:
           periodSeconds: 5
           timeoutSeconds: 2
           failureThreshold: 3
+        # --- RESOURCES (NEEDED FOR HPA CPU%) ---
+        resources:
+          requests:
+            cpu: "100m"
+            memory: "128Mi"
+          limits:
+            cpu: "500m"
+            memory: "256Mi"
